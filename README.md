@@ -42,6 +42,21 @@ segd init
 
 Point your agent to `SKILL.md` (or tell it to run `segd guide`) and start sessions with `segd context --json`.
 
+## Quick example
+
+```bash
+mkdir -p /tmp/segd-demo && cd /tmp/segd-demo
+segd init
+segd assert auth/jwt status deprecated --tier 1 --source policy
+segd assert billing auth-mode jwt --tier 2 --source scanner
+segd patch --stdin <<'EOF'
+{"rules":[{"name":"legacy-auth","from":[{"entity":"?s","attribute":"auth-mode","value":"jwt"},{"entity":"auth/jwt","attribute":"status","value":"deprecated"}],"to":{"entity":"?s","attribute":"auth-risk","value":"high"}}],"commits":[{"name":"no-high-risk-prod","rank":"hard","from":[{"entity":"?s","attribute":"env","value":"prod"},{"entity":"?s","attribute":"auth-risk","value":"high"}],"to":false}]}
+EOF
+segd what-if billing env prod   # exit 2 -> BLOCKED
+segd retract --source scanner   # cascades derived risk away
+segd what-if billing env prod   # exit 0 -> ALLOWED
+```
+
 ## Docs
 
 ```bash
