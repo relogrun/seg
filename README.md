@@ -31,7 +31,7 @@ xattr -d com.apple.quarantine ./segd
 
 Install [clingo](https://potassco.org/clingo/) to enable `segd solve --asp`.
 
-## Connect to an Agent
+## Agent setup
 
 `segd` ships its full agent guide and JSON schemas inside the binary:
 
