@@ -6,11 +6,7 @@ Accuracy and stability gains scale with complexity: modest on short prompts, up 
 
 Website: [seg.relog.run](https://seg.relog.run)
 
----
-
 ## Install
-
-### Quick install (recommended)
 
 **macOS & Linux:**
 ```bash
@@ -22,77 +18,39 @@ curl -fsSL https://raw.githubusercontent.com/relogrun/segd/main/install.sh | sh
 irm https://raw.githubusercontent.com/relogrun/segd/main/install.ps1 | iex
 ```
 
-Re-run the same command to upgrade (skips download if already up to date; pass `sh -s -- --check` or set `$env:SEGD_CHECK=1` to check without installing).
+Re-run the same command to upgrade.
 
 ### Manual download
 
-Download prebuilt binaries and `SHA256SUMS` from [GitHub Releases](https://github.com/relogrun/segd/releases): `aarch64-apple-darwin`, `x86_64-apple-darwin`, `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl`, `x86_64-pc-windows-msvc`.
+Prebuilt binaries for macOS, Linux, and Windows are available on [GitHub Releases](https://github.com/relogrun/segd/releases).
 
-**macOS (if downloaded via browser):**
+If you download the macOS binary manually via a browser, clear Gatekeeper quarantine once before running:
 ```bash
-shasum -a 256 -c SHA256SUMS --ignore-missing
-tar -xzf segd-v0.1.0-aarch64-apple-darwin.tar.gz
-chmod +x segd
-xattr -d com.apple.quarantine ./segd   # clear macOS Gatekeeper quarantine on unsigned binary
-mv segd /usr/local/bin/segd
-segd --version
+xattr -d com.apple.quarantine ./segd
 ```
 
-**Linux (static musl — works on any distro / Alpine / Docker):**
-```bash
-tar -xzf segd-v0.1.0-x86_64-unknown-linux-musl.tar.gz
-chmod +x segd
-sudo mv segd /usr/local/bin/segd
-segd --version
-```
+Optional: install [clingo](https://potassco.org/clingo/) for combinatorial search (`segd solve --asp`).
 
-**Optional:** install [clingo](https://potassco.org/clingo/) (`brew install clingo` / `apt install gringo`) if you want `segd solve --asp` combinatorial search over live `.segd/` state.
+## Connect to an Agent
 
----
-
-## Connect to Any Agent (No MCP, No Daemon)
-
-`segd` ships its full agent manual and JSON schemas inside the binary:
+`segd` ships its full agent guide and JSON schemas inside the binary:
 
 ```bash
-# Export ready-to-use SKILL.md for Claude Code, Cursor, Codex, Antigravity, etc.
 segd guide --skill > SKILL.md
-
-# Initialize a local .segd/ store in your project
 segd init
 ```
 
-Point your agent to `SKILL.md` (or tell it to run `segd guide`) and call `segd context --json` at session start.
+Point your agent to `SKILL.md` (or tell it to run `segd guide`) and start sessions with `segd context --json`.
 
----
-
-## Built-in Docs & Configuration
+## Docs
 
 ```bash
-segd help            # command overview & exit codes
-segd help <command>  # usage, t1-guard behavior, and copy-paste examples
-segd help env        # SEGD_* env vars & .segd/limits.json keys
-segd guide           # full agent manual (epistemic model, 9 builtin logics, rules, ASP)
-segd schema --json   # machine-readable JSON contract & limits schema
+segd help            # commands & exit codes
+segd help <command>  # flags & examples
+segd help env        # environment variables & limits
+segd guide           # full agent guide
+segd schema --json   # machine-readable JSON contract
 ```
-
----
-
-## 30-Second Smoke Test
-
-```bash
-mkdir -p /tmp/segd-demo && cd /tmp/segd-demo
-segd init
-segd assert auth/jwt status deprecated --tier 1 --source policy
-segd assert billing auth-mode jwt --tier 2 --source scanner
-segd patch --file /path/to/examples/policy_patch.json
-segd what-if billing env prod          # exit 2 -> BLOCKED
-segd retract --source scanner          # cascades derived risk away
-segd what-if billing env prod          # exit 0 -> ALLOWED
-segd context
-```
-
----
 
 ## License
 
