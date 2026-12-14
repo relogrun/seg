@@ -18,8 +18,6 @@ curl -fsSL https://raw.githubusercontent.com/relogrun/segd/main/install.sh | sh
 irm https://raw.githubusercontent.com/relogrun/segd/main/install.ps1 | iex
 ```
 
-Re-run the same command to upgrade.
-
 ### Manual download
 
 Prebuilt binaries for macOS, Linux, and Windows are available on [GitHub Releases](https://github.com/relogrun/segd/releases).
@@ -29,7 +27,9 @@ If you download the macOS binary manually via a browser, clear Gatekeeper quaran
 xattr -d com.apple.quarantine ./segd
 ```
 
-Optional: install [clingo](https://potassco.org/clingo/) for combinatorial search (`segd solve --asp`).
+### Combinatorial search (optional)
+
+Install [clingo](https://potassco.org/clingo/) to enable `segd solve --asp`.
 
 ## Connect to an Agent
 
