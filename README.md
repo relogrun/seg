@@ -24,9 +24,9 @@ irm https://raw.githubusercontent.com/relogrun/segd/main/install.ps1 | iex
 
 Re-run the same command to upgrade (skips download if already up to date; pass `sh -s -- --check` or set `$env:SEGD_CHECK=1` to check without installing).
 
-### Manual download (from [GitHub Releases](https://github.com/relogrun/segd/releases))
+### Manual download
 
-Available builds: `aarch64-apple-darwin`, `x86_64-apple-darwin`, `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl`, `x86_64-pc-windows-msvc`.
+Download prebuilt binaries and `SHA256SUMS` from [GitHub Releases](https://github.com/relogrun/segd/releases): `aarch64-apple-darwin`, `x86_64-apple-darwin`, `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl`, `x86_64-pc-windows-msvc`.
 
 **macOS (if downloaded via browser):**
 ```bash
@@ -96,4 +96,4 @@ segd context
 
 ## License
 
-See [LICENSE](LICENSE). For commercial or team licensing, contact `hello@relog.run`.
+See [LICENSE](LICENSE).
