@@ -1,0 +1,35 @@
+segd Binary License
+
+Copyright (c) 2026 relog.run. All rights reserved.
+
+1. Free Use (Personal, Research, Evaluation & Small Entities)
+   Subject to the terms of this License, relog.run grants you a non-exclusive,
+   non-transferable, revocable license to download and run the compiled `segd`
+   binary free of charge for:
+   - personal, non-commercial use;
+   - academic research and education;
+   - internal evaluation for up to 30 days;
+   - internal use by an individual or organization with less than $100,000 USD
+     in annual gross revenue and less than $100,000 USD in external funding.
+
+2. Commercial License Required
+   A separate paid commercial license from relog.run (contact: hello@relog.run)
+   is required for:
+   - any use by or on behalf of an organization with $100,000 USD or more in
+     annual gross revenue or external funding (after the 30-day evaluation);
+   - any redistribution of the `segd` binary;
+   - bundling, embedding, or offering `segd` as part of a commercial product,
+     managed service, or hosted/SaaS offering (regardless of revenue).
+
+3. Restrictions
+   You may not reverse-engineer, decompile, disassemble, modify, or remove
+   proprietary notices from the `segd` binary, except to the extent expressly
+   permitted by applicable law.
+
+4. No Warranty & No Support Obligation
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. RELOG.RUN HAS NO
+   OBLIGATION TO PROVIDE SUPPORT, MAINTENANCE, UPDATES, OR BUG FIXES UNDER
+   THIS LICENSE. IN NO EVENT SHALL RELOG.RUN BE LIABLE FOR ANY CLAIM, DAMAGES,
+   OR OTHER LIABILITY ARISING FROM OR IN CONNECTION WITH THE SOFTWARE.

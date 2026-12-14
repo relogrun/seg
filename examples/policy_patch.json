@@ -1,0 +1,25 @@
+{
+  "description": "Flag deprecated auth and block high-risk production deploys",
+  "builtin_logics": ["trust", "lifecycle"],
+  "rules": [
+    {
+      "name": "flag-legacy-auth",
+      "from": [
+        { "entity": "?svc", "attribute": "auth-mode", "value": "jwt" },
+        { "entity": "auth/jwt", "attribute": "status", "value": "deprecated" }
+      ],
+      "to": { "entity": "?svc", "attribute": "auth-risk", "value": "high" }
+    }
+  ],
+  "commits": [
+    {
+      "name": "no-high-risk-in-prod",
+      "rank": "hard",
+      "from": [
+        { "entity": "?svc", "attribute": "env", "value": "prod" },
+        { "entity": "?svc", "attribute": "auth-risk", "value": "high" }
+      ],
+      "to": false
+    }
+  ]
+}

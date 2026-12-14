@@ -1,0 +1,6 @@
+# Local test state and built release archives (upload archives to GitHub Releases, not git)
+.segd/
+dist/
+*.tar.gz
+*.zip
+.DS_Store
