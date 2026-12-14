@@ -10,17 +10,17 @@ Website: [seg.relog.run](https://seg.relog.run)
 
 **macOS & Linux:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/relogrun/segd/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/relogrun/seg/main/install.sh | sh
 ```
 
 **Windows (PowerShell):**
 ```powershell
-irm https://raw.githubusercontent.com/relogrun/segd/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/relogrun/seg/main/install.ps1 | iex
 ```
 
 ### Manual download
 
-Prebuilt binaries for macOS, Linux, and Windows are available on [GitHub Releases](https://github.com/relogrun/segd/releases).
+Prebuilt binaries for macOS, Linux, and Windows are available on [GitHub Releases](https://github.com/relogrun/seg/releases).
 
 If you download the macOS binary manually via a browser, clear Gatekeeper quarantine once before running:
 ```bash

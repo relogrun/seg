@@ -3,17 +3,17 @@ set -eu
 
 # segd one-line installer & updater (macOS & Linux)
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/relogrun/segd/main/install.sh | sh
-#   curl -fsSL https://raw.githubusercontent.com/relogrun/segd/main/install.sh | sh -s -- --check
+#   curl -fsSL https://raw.githubusercontent.com/relogrun/seg/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/relogrun/seg/main/install.sh | sh -s -- --check
 # Optional env vars:
-#   SEGD_REPO=relogrun/segd
+#   SEGD_REPO=relogrun/seg
 #   SEGD_VERSION=v0.1.0        (default: latest GitHub release)
 #   SEGD_INSTALL_DIR=~/.local/bin
 #   SEGD_CHECK=1               (check for updates without installing)
 #   SEGD_FORCE=1               (reinstall even if already on target version)
 
 main() {
-    REPO="${SEGD_REPO:-relogrun/segd}"
+    REPO="${SEGD_REPO:-relogrun/seg}"
     VERSION="${SEGD_VERSION:-latest}"
     CHECK_ONLY="${SEGD_CHECK:-0}"
     FORCE="${SEGD_FORCE:-0}"

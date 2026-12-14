@@ -1,6 +1,6 @@
 # segd one-line installer & updater for Windows (PowerShell)
 # Usage:
-#   irm https://raw.githubusercontent.com/relogrun/segd/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/relogrun/seg/main/install.ps1 | iex
 # Optional env vars: $env:SEGD_REPO, $env:SEGD_VERSION, $env:SEGD_INSTALL_DIR, $env:SEGD_CHECK, $env:SEGD_FORCE
 
 & {
@@ -17,7 +17,7 @@
         throw "segd install: 64-bit Windows is required"
     }
 
-    $Repo = if ($env:SEGD_REPO) { $env:SEGD_REPO } else { "relogrun/segd" }
+    $Repo = if ($env:SEGD_REPO) { $env:SEGD_REPO } else { "relogrun/seg" }
     $Version = if ($env:SEGD_VERSION) { $env:SEGD_VERSION } else { "latest" }
     $CheckOnly = ($env:SEGD_CHECK -eq "1")
     $Force = ($env:SEGD_FORCE -eq "1")
